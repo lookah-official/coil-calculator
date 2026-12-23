@@ -1,0 +1,22 @@
+{
+  "name": "@lookah/coil-calculator",
+  "version": "1.0.0",
+  "description": "Zero-dependency heating wire & coil electrical, TCR temperature, heat-up, and coil resistance calculator library and offline web app.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://lookah-official.github.io/coil-calculator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lookah-official/coil-calculator.git"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/coil-calc.mjs",
+      "require": "./dist/coil-calc.cjs"
+    }
+  },
+  "scripts": {
+    "build": "bun build src/index.ts --format=esm --outfile=dist/coil-calc.mjs && bun build src/index.ts --format=cjs --outfile=dist/coil-calc.cjs && node build.mjs",
+    "test": "node --test test/coil-calc.test.mjs"
+  }
+}
